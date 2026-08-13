@@ -63,6 +63,7 @@
                 <h1>${todo.id}</h1>
                     <span>${todo.task}</span>
                     <span>${todo.completed ? '✅' : 'Not Completed'}</span>
+                    <button onclick="deleteTodo(${todo.id})">Delete</button>
                 `;
 
                 list.appendChild(li);
@@ -96,6 +97,15 @@
             getTodos();
         }
 
+
+        //delete todo
+        async function deleteTodo(id) {
+            await fetch(`/todos/${id}`, {
+                method: 'DELETE'
+            });
+
+            getTodos();
+        }   
         // Load todos when page opens
         getTodos();
     </script>

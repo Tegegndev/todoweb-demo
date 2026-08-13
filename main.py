@@ -29,9 +29,14 @@ def add_todo():
     return jsonify(new_todo), 201
 
 
-@app.route('/todos/<int:todo_id>', methods=['PUT'])
-def update_todo(todo_id):
-    pass
+#delete todo
+@app.route('/todos/<int:todo_id>', methods=['DELETE'])
+def delete_todo(todo_id):
+    global todos
+    todos = [todo for todo in todos if todo['id'] != todo_id]
+    return jsonify({"message": "Todo deleted"}), 200
+
+
 
 
 app.run(debug=True)
