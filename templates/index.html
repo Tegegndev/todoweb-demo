@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            width: 70%;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        li {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Todo App</h1>
+
+    <input type="text" id="taskInput" placeholder="Enter a task">
+    <button onclick="addTodo()">Add</button>
+
+    <ul id="todoList"></ul>
+
+    <script>
+        // Get all todos
+        async function getTodos() {
+            const response = await fetch('/todos');
+            const todos = await response.json();
+           
+
+            const list = document.getElementById('todoList');
+            list.innerHTML = '';
+
+            todos.forEach(todo => {
+                const li = document.createElement('li');
+
+                li.innerHTML = `
+                <h1>${todo.id}</h1>
+                    <span>${todo.task}</span>
+                    <span>${todo.completed ? '✅' : 'Not Completed'}</span>
+                `;
+
+                list.appendChild(li);
+            });
+        }
+
+        // Add a new todo
+        async function addTodo() {
+            const input = document.getElementById('taskInput');
+            const task = input.value;
+
+            if (!task) {
+                alert('Please enter a task');
+                return;
+            }
+
+            await fetch('/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    id: 10,
+                    task: task,
+                    completed: false
+                })
+            });
+
+            input.value = '';
+
+            getTodos();
+        }
+
+        // Load todos when page opens
+        getTodos();
+    </script>
+
+</body>
+</html>

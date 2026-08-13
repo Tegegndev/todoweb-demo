@@ -1,20 +1,31 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template
 
 app = Flask(__name__)
 
-todos = [{"id": 1, "task": "Learn Flask", "completed": False},
-         {"id": 2, "task": "Learn Frontend", "completed": False}]
+todos = [
+    {"id": 1, "task": "Learn Flask", "completed": False},
+    {"id": 2, "task": "Learn Frontend", "completed": False},
+     {"id": 3, "task": "Learn Backend", "completed": True}
+]
+
+
+@app.route('/')
+def home():
+    return render_template('index.html')
+
 
 @app.route('/todos', methods=['GET'])
 def get_todos():
     return jsonify(todos)
 
 
-@app.route('/todos', methods=['POST'])
+@app.route('/add', methods=['POST'])
 def add_todo():
     new_todo = request.get_json()
+    print("we received a new todo:", new_todo)
 
     todos.append(new_todo)
+
     return jsonify(new_todo), 201
 
 
@@ -22,8 +33,5 @@ def add_todo():
 def update_todo(todo_id):
     pass
 
-@app.route("/",methods=['get'])
-def home():
-    return "Welcome to flask api"
 
-app.run(debug=True) 
+app.run(debug=True)
