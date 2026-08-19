@@ -1,7 +1,5 @@
 # Frontend & Backend Communication Guide
 
-A comprehensive guide explaining how frontends and backends communicate, the HTTP request-response cycle, HTTP methods, status codes, and various data transport mechanisms.
-
 ---
 
 ## 1. The Request-Response Lifecycle
@@ -136,7 +134,7 @@ Different use cases require different ways to send and receive data:
 
 ---
 
-## 5. Summary Cheat Sheet
+## 5. Summary 
 
 | Use Case | Transport / Format | Protocol |
 | :--- | :--- | :--- |
