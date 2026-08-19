@@ -64,6 +64,9 @@
                     <span>${todo.task}</span>
                     <span>${todo.completed ? '✅' : 'Not Completed'}</span>
                     <button onclick="deleteTodo(${todo.id})">Delete</button>
+                    <button onclick="updateTodo(${todo.id}, ${!todo.completed})">
+                    Mark as ${todo.completed ? 'Not Completed' : 'Completed'}
+                    </button>
                 `;
 
                 list.appendChild(li);
@@ -96,9 +99,21 @@
 
             getTodos();
         }
+ // Update todo
+        async function updateTodo(id, completed) {
+            await fetch(`/todos/${id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    completed: completed
+                })
+            });
 
-
-        //delete todo
+            getTodos();
+        }
+ //delete todo
         async function deleteTodo(id) {
             await fetch(`/todos/${id}`, {
                 method: 'DELETE'
