@@ -32,13 +32,13 @@ HTTP methods indicate the desired action to be performed on a resource.
 
 | Method | Purpose | Has Body? | Safe?* | Idempotent?** | Example in this Project |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **`GET`** | Fetch/retrieve data | No | ✅ Yes | ✅ Yes | `GET /todos` (Fetch all todos) |
-| **`POST`** | Create a new resource or submit data | Yes | ❌ No | ❌ No | `POST /add` (Create new todo) |
-| **`PUT`** | Full replacement / update of a resource | Yes | ❌ No | ✅ Yes | `PUT /todos/<id>` (Update todo) |
-| **`PATCH`** | Partial update of a resource | Yes | ❌ No | ❌ No / Varies | `PATCH /todos/<id>` (Update one field) |
-| **`DELETE`**| Delete/remove a resource | Rare | ❌ No | ✅ Yes | `DELETE /todos/<id>` (Delete todo) |
-| **`OPTIONS`**| Check allowed methods (CORS preflight) | No | ✅ Yes | ✅ Yes | Browser checks before cross-origin calls |
-| **`HEAD`** | Same as `GET` without body (headers only) | No | ✅ Yes | ✅ Yes | Check if resource changed |
+| **`GET`** | Fetch/retrieve data | No | Yes | Yes | `GET /todos` (Fetch all todos) |
+| **`POST`** | Create a new resource or submit data | Yes | No | No | `POST /add` (Create new todo) |
+| **`PUT`** | Full replacement / update of a resource | Yes | No | Yes | `PUT /todos/<id>` (Update todo) |
+| **`PATCH`** | Partial update of a resource | Yes | No | No / Varies | `PATCH /todos/<id>` (Update one field) |
+| **`DELETE`**| Delete/remove a resource | Rare | No | Yes | `DELETE /todos/<id>` (Delete todo) |
+| **`OPTIONS`**| Check allowed methods (CORS preflight) | No | Yes | Yes | Browser checks before cross-origin calls |
+| **`HEAD`** | Same as `GET` without body (headers only) | No | Yes | Yes | Check if resource changed |
 
 > **\* Safe:** Operation does not mutate server state.  
 > **\*\* Idempotent:** Sending identical requests multiple times produces the same server state as a single request.
@@ -144,3 +144,72 @@ Different use cases require different ways to send and receive data:
 | **Live Chat / Interactive Games**| Binary / Text frames | WebSockets |
 | **AI Streaming / Live Feeds** | Event stream (`text/event-stream`) | SSE (HTTP/2 recommended) |
 | **Audio / Video Streaming** | P2P Media Streams | WebRTC |
+
+---
+
+## 6. About This Todo Application
+
+This project is a practical demonstration of frontend-backend communication using **Python (Flask)** and **Vanilla JavaScript**.
+
+### Architecture & Project Structure
+
+```
+todoweb-demo/
+├── main.py              # Flask server and REST API endpoints
+├── templates/
+│   └── index.html       # HTML UI and client-side JavaScript fetch calls
+└── README.md            # Documentation and communication guide
+```
+
+### API Endpoints
+
+| Method | Endpoint | Description | Request Body | Response Status |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/` | Serves the HTML frontend template | None | `200 OK` |
+| `GET` | `/todos` | Fetches the list of all todos | None | `200 OK` |
+| `POST` | `/add` | Adds a new todo item | `{ "id": int, "task": str, "completed": bool }` | `201 Created` |
+| `PUT` | `/todos/<id>` | Updates the completion status of a todo | `{ "completed": bool }` | `200 OK` or `404 Not Found` |
+| `DELETE` | `/todos/<id>` | Deletes a todo item by ID | None | `200 OK` |
+
+### How Frontend and Backend Interact
+
+1. **Page Load:**
+   - The browser navigates to `http://127.0.0.1:5000/`.
+   - Flask renders and returns `templates/index.html` (Raw HTML transport).
+   - Once loaded, the browser runs `getTodos()`, sending a `GET /todos` request.
+   - Flask returns the todos list as JSON, and the browser dynamically builds the list elements in the DOM.
+
+2. **Adding a Todo:**
+   - User types a task into the input field and clicks **Add**.
+   - `addTodo()` sends a `POST /add` request with a JSON payload.
+   - Flask receives the JSON via `request.get_json()`, appends it to the in-memory `todos` list, and returns status `201 Created`.
+   - The frontend refreshes the view by calling `getTodos()`.
+
+3. **Updating a Todo:**
+   - User clicks **Mark as Completed / Not Completed**.
+   - `updateTodo(id, completed)` sends a `PUT /todos/<id>` request with `{ "completed": boolean }`.
+   - Flask finds the item by ID in the list, updates it, and returns status `200 OK`.
+   - The frontend re-renders the list.
+
+4. **Deleting a Todo:**
+   - User clicks **Delete**.
+   - `deleteTodo(id)` sends a `DELETE /todos/<id>` request.
+   - Flask filters out the matching todo item and returns status `200 OK`.
+   - The frontend refreshes the list to reflect the removal.
+
+### How to Run the App
+
+1. Ensure Python and Flask are installed:
+   ```bash
+   pip install flask
+   ```
+
+2. Start the server:
+   ```bash
+   python main.py
+   ```
+
+3. Open your browser and navigate to:
+   ```
+   http://127.0.0.1:5000
+   ```
